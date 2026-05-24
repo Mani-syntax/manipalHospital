@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background: #f0fbfc;
+    color: #0d3b44;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/30 shadow-xl;
+  }
+  
+  .btn-primary {
+    @apply bg-[#00838f] hover:bg-[#005662] text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg shadow-teal-200 hover:shadow-teal-300 hover:-translate-y-1;
+  }
+  
+  .btn-secondary {
+    @apply bg-white hover:bg-teal-50 text-[#00838f] font-semibold py-3 px-8 rounded-full border-2 border-[#00838f] hover:border-[#005662] transition-all duration-300 shadow-sm hover:-translate-y-1;
+  }
+
+  .scroll-progress {
+    @apply fixed top-0 left-0 h-1 z-[100] transition-all duration-200;
+    background: linear-gradient(90deg, #00838f, #0277bd);
+  }
+}
+
+/* Custom background for medical branding */
+.medical-gradient {
+  background: radial-gradient(ellipse at top left, #e0f7fa 0%, #f0fbfc 40%, #e8f5f7 100%);
+}
+
+.page-transition {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
